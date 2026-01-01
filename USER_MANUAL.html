@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - User Manual</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 20px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .meta {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+        @media print {
+            body {
+                max-width: 100%;
+                padding: 0;
+            }
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+            pre {
+                white-space: pre-wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>User Manual: Library Management System</h1>
+    </div>
+
+    <div class="meta">
+        <strong>Version:</strong> 1.0<br>
+        <strong>Date:</strong> 2026-01-01<br>
+        <strong>Prepared For:</strong> Library Administrators & Staff
+    </div>
+
+    <hr>
+
+    <h2>1. Introduction</h2>
+    <p>Welcome to the <strong>Library Management System (LMS)</strong>. This console-based application is designed to streamline the daily operations of a library. It allows librarians to efficiently manage the book inventory, maintain member records, and track the borrowing and returning of books in real-time.</p>
+
+    <h2>2. Launching the Application</h2>
+    <p>To access the system, locate the specific folder on your computer and double-click the <code>run_project.bat</code> file. This will open the secure terminal window.</p>
+
+    <h3>Startup Screen:</h3>
+    <pre>
+==========================================
+Library Management System Launcher
+==========================================
+[1/2] Compiling source code...
+Compilation successful.
+
+[2/2] Starting application...
+------------------------------------------
+
+=== LIBRARY MANAGEMENT SYSTEM ===
+1. Add New Book
+2. View All Books
+3. Search Books
+4. Register Member
+5. Borrow Book
+6. Return Book
+7. View Library Statistics
+8. Exit
+
+Enter your choice:
+</pre>
+
+    <hr>
+
+    <h2>3. Managing Books</h2>
+
+    <h3>3.1 Adding a New Book</h3>
+    <p>Use this feature to add new inventory to the library database.</p>
+    <ol>
+        <li>Select option <strong>1</strong> from the main menu.</li>
+        <li>Enter the <strong>ISBN</strong> (International Standard Book Number).</li>
+        <li>Enter the <strong>Title</strong>, <strong>Author</strong>, and <strong>Publication Year</strong>.</li>
+    </ol>
+
+    <h3>Example Workflow:</h3>
+    <pre>
+Enter your choice: 1
+
+=== ADD NEW BOOK ===
+Enter ISBN: 101
+Enter Title: The King
+Enter Author: Devin
+Enter Year: 1957
+Book added successfully.
+</pre>
+
+    <h3>3.2 Viewing All Books</h3>
+    <p>To see a complete list of all books and their status (Available vs. Borrowed).</p>
+    <ol>
+        <li>Select option <strong>2</strong>.</li>
+    </ol>
+
+    <h3>System Output:</h3>
+    <pre>
+Enter your choice: 2
+
+=== ALL BOOKS ===
+Total books: 5
+--------------------------------------------------------------------------------
+ISBN: 9780134685991 | Title: Effective Java   | Author: Joshua Bloch | Available
+ISBN: 101           | Title: The King         | Author: Devin        | Available
+ISBN: 123456789     | Title: Asian            | Author: lotius       | Available
+...
+</pre>
+
+    <h3>3.3 Searching for Books</h3>
+    <p>Find a specific book by Title or Author.</p>
+    <ol>
+        <li>Select option <strong>3</strong>.</li>
+        <li>Type a keyword (e.g., "King").</li>
+    </ol>
+
+    <h3>System Output:</h3>
+    <pre>
+Enter your choice: 3
+
+=== SEARCH BOOKS ===
+Enter title or author to search: The King
+Found 1 matches:
+ISBN: 101 | Title: The King | Author: Devin | Year: 1957 | Available
+</pre>
+
+    <hr>
+
+    <h2>4. Member Management</h2>
+
+    <h3>4.1 Registering a New Member</h3>
+    <p>Before a user can borrow a book, they must be registered.</p>
+    <ol>
+        <li>Select option <strong>4</strong>.</li>
+        <li>Assign a unique <strong>Member ID</strong> and enter their <strong>Name</strong>.</li>
+    </ol>
+
+    <h3>Example Workflow:</h3>
+    <pre>
+Enter your choice: 4
+
+=== REGISTER MEMBER ===
+Enter Member ID: MEM005
+Enter Name: Raj Kamal
+Member registered successfully.
+</pre>
+
+    <hr>
+
+    <h2>5. Circulation (Borrowing & Returning)</h2>
+
+    <h3>5.1 Borrowing a Book</h3>
+    <ol>
+        <li>Select option <strong>5</strong>.</li>
+        <li>Enter the <strong>Book ISBN</strong> you wish to check out.</li>
+        <li>Enter the <strong>Member ID</strong> of the person borrowing it.</li>
+    </ol>
+    <p><em>Note: The system identifies if a book is already borrowed or if the member does not exist.</em></p>
+
+    <h3>Example Workflow:</h3>
+    <pre>
+Enter your choice: 5
+
+=== BORROW BOOK ===
+Enter Book ISBN: 101
+Enter Member ID: MEM005
+Book borrowed successfully.
+</pre>
+
+    <h3>5.2 Returning a Book</h3>
+    <ol>
+        <li>Select option <strong>6</strong>.</li>
+        <li>Enter the <strong>Book ISBN</strong>.</li>
+        <li>The system marks the book as returned and available for the next person.</li>
+    </ol>
+
+    <hr>
+
+    <h2>6. Reports</h2>
+
+    <h3>6.1 Library Statistics</h3>
+    <p>Get a quick overview of the library's health.</p>
+    <ol>
+        <li>Select option <strong>7</strong>.</li>
+    </ol>
+
+    <h3>System Output:</h3>
+    <pre>
+Enter your choice: 7
+
+=== LIBRARY STATISTICS ===
+Total Books: 5
+Available Books: 4
+Borrowed Books: 1
+Registered Members: 4
+</pre>
+
+    <hr>
+
+    <h2>7. Data Storage</h2>
+    <p>All data is automatically saved to secure text files (<code>books.txt</code> and <code>members.txt</code>) in the <code>data/</code> folder. This ensures that no records are lost when the application is closed.</p>
+
+    <hr>
+    <p class="meta" style="text-align: center;">End of Document</p>
+</body>
+</html>
